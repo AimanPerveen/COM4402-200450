@@ -1,0 +1,126 @@
+STUDENT NUMBER: 2400450
+STUDENT NAME:   Aiman Perveen
+MODULE CODE:    COM4402
+MODULE TITLE:   Programming
+ASSIGNMENT:     Quiz Program Pseudocode (15% of module grade)
+================================================================================
+
+*** IMPORTANT SUBMISSION INSTRUCTIONS ***
+
+SAVE THIS FILE AS: YOUR_STUDENTNUMBER_COM4402_Pseudocode.txt
+Example: 2533125_COM4402_Pseudocode.txt
+
+Submit ONLY to the PSEUDOCODE Moodle submission link (NOT flowchart link).
+
+Requirements Checklist - Tick when complete:
+[ ] Describes ALL 8 required components from assignment brief
+[ ] Uses proper indentation for program structure
+[ ] Written in plain English (no programming language syntax)
+[ ] Data structures explicitly named (LIST, TUPLE, etc.)
+[ ] File saved as .txt format (not Word/PDF)
+[ ] Correct filename format used
+
+*** PROGRAM FLOW DESCRIPTION ***
+
+1. INITIALISATION
+   - Create lists to store quiz questions, multiple choice options, and correct answers
+   - Set score variable to zero
+   - Set question counter to start position
+
+2. MAIN PROGRAM LOOP
+   - Continue until all questions have been presented
+
+3. QUESTION PRESENTATION
+   - Display current question to user
+   - Show all four multiple choice options (A, B, C, D)
+
+4. USER INPUT
+   - Accept student's answer choice from keyboard
+
+5. ANSWER VALIDATION
+   - Compare user's selection against stored correct answer
+   - Decision: is answer correct or incorrect?
+
+6. SCORING PROCESS
+   - If correct: increment score by 1
+   - Display feedback message (correct/incorrect)
+
+7. ITERATION
+   - Move to next question in sequence
+   - Return to step 3 until loop completes
+
+8. PROGRAM TERMINATION
+   - Display final score out of total questions
+   - Calculate and show percentage score
+   - End program
+
+*** PSEUDOCODE STARTS BELOW THIS LINE ***
+
+
+BEGIN
+    DISPLAY "Welcome to the Holton College Quiz"
+
+    DECLARE questions AS ARRAY OF STRING
+    DECLARE options AS ARRAY OF STRING
+    DECLARE answers AS ARRAY OF STRING
+
+    SET index TO 1
+    SET score TO 0
+    SET userAnswer TO ""
+    SET showFeedback TO "N"
+
+    DISPLAY "Would you like feedback after each question? (Y/N)"
+    INPUT showFeedback
+
+    WHILE showFeedback IS NOT Y, y, N or n
+        DISPLAY "Invalid choice. Please enter Y or N"
+        INPUT showFeedback
+    END WHILE
+
+    SET questions[1] TO "Which symbol starts a comment in Python?"
+    SET options[1] TO "A) // B) # C) /* D) --"
+    SET answers[1] TO "B"
+
+    SET questions[2] TO "Which function displays text on screen?"
+    SET options[2] TO "A) show() B) echo() C) print() D) write()"
+    SET answers[2] TO "C"
+
+    SET questions[3] TO "Which type stores True or False?"
+    SET options[3] TO "A) bool B) int C) str D) float"
+    SET answers[3] TO "A"
+
+
+    WHILE index is 3 or less
+        DISPLAY questions[index]
+        DISPLAY options[index]
+        DISPLAY "ENTER A, B, C or D"
+        INPUT userAnswer
+
+        WHILE userAnswer is NOT A, B, C, D, a, b, c or d
+            DISPLAY "Invalid choice. Enter A, B, C or D"
+            INPUT userAnswer
+        END WHILE
+
+        IF userAnswer = answers[index], ignoring case THEN 
+            SET score TO score + 1
+
+            IF showFeedback IS Y or y THEN
+                DISPLAY "Correct"
+            END IF
+        ELSE
+            IF showFeedback is Y or y THEN
+                DISPLAY "Incorrect"
+            END IF
+        END IF
+
+        SET index TO index + 1
+    END WHILE
+
+    SET percentage = 0
+    SET percentage = score divided by 3, multiplied by 100
+    ROUND percentage TO 2 decimal places
+
+    DISPLAY "Final score: ", score, " out of 3"
+    DISPLAY "Percentage score: ", percentage, "%"
+
+END
